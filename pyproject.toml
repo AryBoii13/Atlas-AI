@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=65.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-ai"
+version = "0.1.0"
+description = "Atlas: Local multimodal screen-aware Windows AI assistant with voice, identity, OS/Blender automation, and self-learning memory."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "pyyaml>=6.0.1",
+    "mss>=9.0.1",
+    "pillow>=10.3.0",
+    "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+voice = [
+    "faster-whisper>=1.0.3",
+    "sounddevice>=0.4.7",
+    "numpy>=1.26.0",
+    "pyttsx3>=2.90",
+]
+gui-control = [
+    "pyautogui>=0.9.54",
+]
+dev = [
+    "pytest>=8.2.0",
+]
+
+[project.scripts]
+atlas = "atlas.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

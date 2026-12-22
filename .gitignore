@@ -1,0 +1,36 @@
+# Virtual environments & build artifacts
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Personal runtime data (conversation history, screen logs, screenshots, exports)
+data/
+*.db
+*.sqlite
+*.sqlite3
+*.jsonl
+*.log
+Modelfile*
+
+# Secrets & local environment variables
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

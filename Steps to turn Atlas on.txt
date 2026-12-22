@@ -1,0 +1,46 @@
+Steps to turn Atlas on
+
+1. Open Powershell and run as Administrator
+2. Make sure you have ollama installed.
+
+3. ollama pull qwen2.5:3b
+ollama pull moondream
+
+4. (optional) - Voice control
+cd C:\Users\Dell\.gemini\antigravity\scratch\atlas
+.\.venv\Scripts\pip.exe install -e ".[voice,gui-control]"
+
+5. (runs inside powershell) - Launch
+cd C:\Users\Dell\.gemini\antigravity\scratch\atlas
+.\.venv\Scripts\atlas.exe --proactive
+
+(if voice commands are being used)
+cd C:\Users\Dell\.gemini\antigravity\scratch\atlas
+.\.venv\Scripts\atlas.exe --voice --proactive
+
+6. Quick Commands - 
+Ctrl+Alt+A (from anywhere on Windows) — Toggle Atlas ON / OFF (standby).
+/on, /off, /toggle, /status — Turn Atlas on/off or check status.
+/screen — See the window title and visual summary Atlas currently sees.  
+/proactive on or /proactive off — Turn automatic screen-change suggestions on or off.  
+/habits — View learned preferences and app-usage habits.  
+/good or /bad <what it should have replied> — Rate/correct Atlas's last response so it learns.  
+/export — Export your curated history to data/atlas_finetune_sharegpt.jsonl and data/Modelfile.atlas.  
+/quit — Exit Atlas.
+
+7. If you add any of your own files and want to update it- 
+cd C:\Users\Dell\.gemini\antigravity\scratch\atlas; Get-Process atlas -ErrorAction SilentlyContinue | Stop-Process; .\.venv\Scripts\pip.exe install -e ".[dev]"; .\.venv\Scripts\atlas.exe --proactive
+
+(for voice commands) - cd C:\Users\Dell\.gemini\antigravity\scratch\atlas; Get-Process atlas -ErrorAction SilentlyContinue | Stop-Process; .\.venv\Scripts\pip.exe install -e ".[voice,gui-control,dev]"; .\.venv\Scripts\atlas.exe --voice --proactive
+
+
+8. It also has a feature to connect with Blender (I do not recommend it yet but you can try it out yourself). For that you can connect it through Blender.
+
+9. Auto start on boot -
+cd C:\Users\Dell\.gemini\antigravity\scratch\atlas; .\.venv\Scripts\atlas.exe --enable-autostart --proactive
+(to disable) - .\.venv\Scripts\atlas.exe --disable-AutoStart
+(WILL REQUIRE OLLAMA TO ALSO TURN ON DURING BOOT)
+
+10. To update ollama models - 
+ollama pull qwen2.5:3b; ollama pull moondream
+

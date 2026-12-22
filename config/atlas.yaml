@@ -1,0 +1,63 @@
+# Atlas Configuration (tuned for NVIDIA Quadro P2000 4 GB VRAM)
+
+assistant:
+  name: Atlas
+  data_dir: data
+  db_path: data/atlas_memory.db
+  screenshots_dir: data/screenshots
+
+ollama:
+  base_url: http://127.0.0.1:11434
+  # Fits comfortably in 4 GB VRAM (~1.9 GB quantized)
+  brain_model: qwen2.5:3b
+  # Lightweight VLM (~1.7 GB). Alternative: qwen2.5vl:3b (~3.2 GB)
+  vision_model: moondream
+  # Unload the inactive model before loading the other to avoid 4 GB VRAM OOM
+  low_vram_swap: true
+  num_ctx: 4096
+  timeout_seconds: 240
+  temperature: 0.3
+
+screen:
+  enabled: true
+  poll_interval_seconds: 2.5
+  # Minimum perceptual diff (0.0-1.0) to consider the screen meaningfully changed
+  change_threshold: 0.08
+  # Cooldown between automatic VLM screen analyses so GPU isn't hammered constantly
+  vision_cooldown_seconds: 15.0
+  # When true, Atlas proactively comments/suggests actions on major context changes
+  proactive_mode: false
+  save_snapshots: false
+
+voice:
+  enabled: true
+  wake_word: atlas
+  # Speech-to-Text (runs on CPU int8 to preserve GPU VRAM for Ollama)
+  stt_model: base
+  stt_device: cpu
+  stt_compute_type: int8
+  sample_rate: 16000
+  listen_seconds: 5.0
+  # Text-to-Speech backend: "sapi" (Windows built-in), "pyttsx3", or "none"
+  tts_backend: sapi
+  tts_rate: 185
+  tts_voice_hint: David
+
+actions:
+  confirm_destructive: true
+  # Folders searched when Atlas looks for documents related to what's on screen
+  document_roots:
+    - "~/Documents"
+    - "~/Desktop"
+    - "~/Downloads"
+  music_roots:
+    - "~/Music"
+  blender_host: 127.0.0.1
+  blender_port: 9876
+
+power:
+  start_active: true
+  hotkey_enabled: true
+  hotkey: ctrl+alt+a
+  autostart_args: "--proactive"
+  autostart_minimized: true
